@@ -773,6 +773,9 @@ function _merge(localItems, fsItems) {
       const fsExplicit = (fsItem.assigneeAt || 0) > ((loc && loc.assigneeAt) || 0);
       const assignee = fsExplicit ? (fsItem.assignee || '') : (fsItem.assignee || (loc && loc.assignee) || '');
       merged.set(id, { ...fsItem, assignee });
+    } else if ((fsItem.assigneeAt || 0) > (loc.assigneeAt || 0)) {
+      // 端末側のデータの方が新しくても、担当者だけはクラウドで後から変更された方を採用する
+      merged.set(id, { ...loc, assignee: fsItem.assignee || '', assigneeAt: fsItem.assigneeAt });
     }
   }
   return [...merged.values()];
