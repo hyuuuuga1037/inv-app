@@ -490,7 +490,6 @@
     style="padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700;border:none;cursor:pointer;background:#fff;color:#374151">
     <option value="">👤 担当者を変更</option>
     <option value="__self__">自分（手元）</option>
-    <option value="奥村">奥山さん</option>
     <option value="相川">相川さん</option>
   </select>
   <select id="sel-genre-select" onchange="bulkChangeGenre(this.value)"
@@ -1958,7 +1957,7 @@ function invCardHTML(item) {
         <span class="lbl">担当</span>
         <select onchange="changeAssignee(${item.id},this.value)" style="padding:4px 6px;border-radius:6px;font-size:12px;border:1px solid var(--gray-200);background:white;font-family:inherit">
           <option value="" ${!item.assignee?'selected':''}>自分</option>
-          <option value="奥村" ${(item.assignee==='奥村'||item.assignee==='A')?'selected':''}>奥山さん</option>
+          ${(item.assignee==='奥村'||item.assignee==='A')?'<option value="奥村" selected>奥山さん</option>':''}
           <option value="相川" ${(item.assignee==='相川'||item.assignee==='B')?'selected':''}>相川さん</option>
         </select>
       </div>
@@ -2091,7 +2090,7 @@ function invRowHTML(item) {
     <td style="font-size:12px;text-align:center">
       <select onchange="changeAssignee(${item.id},this.value)" onclick="event.stopPropagation()" style="padding:3px 6px;border-radius:6px;font-size:11px;border:1px solid var(--gray-200);background:white;cursor:pointer;font-family:inherit">
         <option value="" ${!item.assignee?'selected':''}>自分</option>
-        <option value="奥村" ${(item.assignee==='奥村'||item.assignee==='A')?'selected':''}>奥山さん</option>
+        ${(item.assignee==='奥村'||item.assignee==='A')?'<option value="奥村" selected>奥山さん</option>':''}
         <option value="相川" ${(item.assignee==='相川'||item.assignee==='B')?'selected':''}>相川さん</option>
       </select>
       ${shootReqBtnHTML(item, 'event.stopPropagation();')}
@@ -2255,7 +2254,6 @@ function renderAdd(el) {
           <label>担当者</label>
           <select id="a-assignee">
             <option value="">自分（手元）</option>
-            <option value="奥村">奥山さん</option>
             <option value="相川">相川さん</option>
           </select>
         </div>
@@ -3258,7 +3256,7 @@ function openEditModal(itemId) {
         <label>担当者</label>
         <select id="e-assignee">
           <option value="" ${!item.assignee?'selected':''}>自分（手元）</option>
-          <option value="奥村" ${(item.assignee==='奥村'||item.assignee==='A')?'selected':''}>奥山さん</option>
+          ${(item.assignee==='奥村'||item.assignee==='A')?'<option value="奥村" selected>奥山さん</option>':''}
           <option value="相川" ${(item.assignee==='相川'||item.assignee==='B')?'selected':''}>相川さん</option>
         </select>
       </div>
